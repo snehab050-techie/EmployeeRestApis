@@ -2,6 +2,7 @@ package com.employee.EmployeeRestApis.service;
 
 import com.employee.EmployeeRestApis.dto.EmployeeRequest;
 import com.employee.EmployeeRestApis.dto.EmployeeResponse;
+import com.employee.EmployeeRestApis.entity.Department;
 import com.employee.EmployeeRestApis.entity.Employee;
 import com.employee.EmployeeRestApis.exception.EmployeeNotFoundException;
 import com.employee.EmployeeRestApis.repository.EmployeeRepoInterface;
@@ -87,11 +88,16 @@ public class EmployeeService {
     // Method to create new employee
     public EmployeeResponse createEmployee(EmployeeRequest employeeRequest){
 
+        // Before saving employee entity - need to set dept data as emp is dependent on dept
+        Department department = new Department();
+        department.setDeptName(employeeRequest.getDept());
+
 //        return new Employee(employee.getId(),employee.getName(),employee.getDept(),employee.getSalary());
         Employee employee = new Employee();
 
         employee.setName(employeeRequest.getName());
-        employee.setDept(employeeRequest.getDept());
+//        employee.setDept(department.getDeptName());
+        employee.setDept(department);
         employee.setSalary(employeeRequest.getSalary());
 
 //        Employee savedEmployee = employeeRepository.save(employee);
@@ -99,7 +105,7 @@ public class EmployeeService {
         return new EmployeeResponse(
                 savedEmployee.getId(),
                 savedEmployee.getName(),
-                savedEmployee.getDept(),
+                savedEmployee.getDept().getDeptName(),
                 savedEmployee.getSalary());
     }
 
