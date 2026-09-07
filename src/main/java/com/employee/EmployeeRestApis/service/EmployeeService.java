@@ -76,6 +76,10 @@ public class EmployeeService {
 
         Employee foundEmployee = employeeRepoInterface.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException("Employee not found with id: "+id));
+        // Load data only when needed
+        /*Employee femp = employeeRepoInterface.findById(id).get();
+        String dept = femp.getDept().getDeptName();*/
+
         EmployeeResponse employeeResponse = new EmployeeResponse();
         employeeResponse.setId(foundEmployee.getId());
         employeeResponse.setName(foundEmployee.getName());
