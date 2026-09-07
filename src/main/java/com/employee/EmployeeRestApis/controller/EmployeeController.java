@@ -68,8 +68,8 @@ public class EmployeeController {
 
     // http://localhost:8080/employees/103
     @PutMapping("/{id}")
-    public ResponseEntity<Employee> updateEmployeeById(@PathVariable int id,@Valid @RequestBody Employee employee){
-        Employee updatedEmployee = employeeService.updateEmployeeById(id, employee);
+    public ResponseEntity<EmployeeResponse> updateEmployeeById(@PathVariable int id,@Valid @RequestBody Employee employee){
+        EmployeeResponse updatedEmployee = employeeService.updateEmployeeById(id, employee);
         return ResponseEntity.ok(updatedEmployee);
     }
 

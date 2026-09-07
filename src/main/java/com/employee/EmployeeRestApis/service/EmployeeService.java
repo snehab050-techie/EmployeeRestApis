@@ -8,13 +8,10 @@ import com.employee.EmployeeRestApis.exception.EmployeeNotFoundException;
 import com.employee.EmployeeRestApis.repository.DepartmentRepository;
 import com.employee.EmployeeRestApis.repository.EmployeeRepoInterface;
 //import com.employee.EmployeeRestApis.repository.EmployeeRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class EmployeeService {
@@ -120,7 +117,7 @@ public class EmployeeService {
     }
 
     // Method to update existing employee by id
-    public Employee updateEmployeeById(int id, Employee employee){
+    public EmployeeResponse updateEmployeeById(int id, Employee employee){
 
        /* Employee emp = switch (id) {
             case 101, 102, 103 ->
@@ -141,7 +138,14 @@ public class EmployeeService {
         employee.setId(id);
 
 //        return employeeRepository.save(employee);
-        return employeeRepoInterface.save(employee);
+        Employee updatedEmployee = employeeRepoInterface.save(employee);
+
+        return new EmployeeResponse(
+                updatedEmployee.getId(),
+                updatedEmployee.getName(),
+                updatedEmployee.getSalary(),
+                updatedEmployee.getDept().getId()
+        );
     }
 
     // Method to delete emp by id
