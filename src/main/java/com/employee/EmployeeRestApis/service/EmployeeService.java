@@ -49,7 +49,7 @@ public class EmployeeService {
     }
 
     // Method to fetch employee details by id
-    public Employee getEmployeeById(int id){
+    public EmployeeResponse getEmployeeById(int id){
 
         /*Employee emp;
 
@@ -79,7 +79,12 @@ public class EmployeeService {
 
         Employee foundEmployee = employeeRepoInterface.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException("Employee not found with id: "+id));
-        return foundEmployee;
+        EmployeeResponse employeeResponse = new EmployeeResponse();
+        employeeResponse.setId(foundEmployee.getId());
+        employeeResponse.setName(foundEmployee.getName());
+        employeeResponse.setDept(foundEmployee.getDept().getId());
+        employeeResponse.setSalary(foundEmployee.getSalary());
+        return employeeResponse;
     }
 
     // Method to search employee by dept

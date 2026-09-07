@@ -33,9 +33,9 @@ public class EmployeeController {
 
     // http://localhost:8080/employees/101
     @GetMapping("/{id}")
-    public ResponseEntity<Employee> getEmployeeById(@PathVariable int id){
+    public ResponseEntity<EmployeeResponse> getEmployeeById(@PathVariable int id){
 
-        Employee employee = employeeService.getEmployeeById(id);
+        EmployeeResponse employee = employeeService.getEmployeeById(id);
 
         //No need call method here. Spring will handle the exception by throwing 404
 //        if(employee == null){
