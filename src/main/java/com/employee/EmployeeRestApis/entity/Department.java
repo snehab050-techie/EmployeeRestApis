@@ -10,7 +10,7 @@ public class Department {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String deptName;
 
@@ -20,17 +20,17 @@ public class Department {
     public Department() {
     }
 
-    public Department(int id, String deptName, List<Employee> employees) {
+    public Department(Integer id, String deptName, List<Employee> employees) {
         this.id = id;
         this.deptName = deptName;
         this.employees = employees;
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
