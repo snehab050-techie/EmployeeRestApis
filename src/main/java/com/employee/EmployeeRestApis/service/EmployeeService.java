@@ -5,6 +5,7 @@ import com.employee.EmployeeRestApis.dto.EmployeeResponse;
 import com.employee.EmployeeRestApis.entity.Department;
 import com.employee.EmployeeRestApis.entity.Employee;
 import com.employee.EmployeeRestApis.exception.EmployeeNotFoundException;
+import com.employee.EmployeeRestApis.repository.DepartmentRepository;
 import com.employee.EmployeeRestApis.repository.EmployeeRepoInterface;
 //import com.employee.EmployeeRestApis.repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,10 +26,13 @@ public class EmployeeService {
 //    }
 
     private final EmployeeRepoInterface employeeRepoInterface;
+    private final DepartmentRepository departmentRepository;
 
-    public EmployeeService(EmployeeRepoInterface employeeRepoInterface){
+    public EmployeeService(EmployeeRepoInterface employeeRepoInterface, DepartmentRepository departmentRepository){
         this.employeeRepoInterface = employeeRepoInterface;
+        this.departmentRepository = departmentRepository;
     }
+
 
     // Method Get all employees
     public List<Employee> getAllEmployees(){
@@ -89,8 +93,9 @@ public class EmployeeService {
     public EmployeeResponse createEmployee(EmployeeRequest employeeRequest){
 
         // Before saving employee entity - need to set dept data as emp is dependent on dept
-        Department department = new Department();
-        department.setDeptName(employeeRequest.getDept());
+
+        Department department = departmentRepository.findById(employeeRequest.getDepartmentId())
+                .orElseThrow(() -> new RuntimeException("Department not found"));
 
 //        return new Employee(employee.getId(),employee.getName(),employee.getDept(),employee.getSalary());
         Employee employee = new Employee();
@@ -105,7 +110,7 @@ public class EmployeeService {
         return new EmployeeResponse(
                 savedEmployee.getId(),
                 savedEmployee.getName(),
-                savedEmployee.getDept().getDeptName(),
+                savedEmployee.getDept().getId(),
                 savedEmployee.getSalary());
     }
 

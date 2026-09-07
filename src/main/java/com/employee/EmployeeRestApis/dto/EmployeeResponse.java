@@ -1,20 +1,22 @@
 package com.employee.EmployeeRestApis.dto;
 
+import jakarta.persistence.criteria.CriteriaBuilder;
+
 //Specifies what data the client can receive from the application
 public class EmployeeResponse {
 
     private int id;
     private String name;
-    private String dept;
+    private Integer deptId;
     private int salary;
 
     public EmployeeResponse() {
     }
 
-    public EmployeeResponse(int id, String name, String dept, int salary) {
+    public EmployeeResponse(int id, String name, Integer deptId, int salary) {
         this.id = id;
         this.name = name;
-        this.dept = dept;
+        this.deptId = deptId;
         this.salary = salary;
     }
 
@@ -34,12 +36,12 @@ public class EmployeeResponse {
         this.name = name;
     }
 
-    public String getDept() {
-        return dept;
+    public Integer getDept() {
+        return this.deptId;
     }
 
-    public void setDept(String dept) {
-        this.dept = dept;
+    public void setDept(Integer deptId) {
+        this.deptId = deptId;
     }
 
     public int getSalary() {
