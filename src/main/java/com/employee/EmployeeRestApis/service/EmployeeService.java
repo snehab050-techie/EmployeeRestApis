@@ -1,5 +1,6 @@
 package com.employee.EmployeeRestApis.service;
 
+import com.employee.EmployeeRestApis.dto.EmployeePatchRequestDTO;
 import com.employee.EmployeeRestApis.dto.EmployeeRequest;
 import com.employee.EmployeeRestApis.dto.EmployeeResponse;
 import com.employee.EmployeeRestApis.entity.Department;
@@ -166,6 +167,7 @@ public class EmployeeService {
         employeeRepoInterface.deleteById(em.getId());
     }
 
+    //using EmployeeRequest DTO class - without using @valid
     public void updateEmployeeSalaryById(int id, int salary){
 
         Employee employee = employeeRepoInterface.findById(id)
@@ -173,5 +175,41 @@ public class EmployeeService {
 
         employee.setSalary(salary);
         employeeRepoInterface.save(employee);
+    }
+
+    // separate method for patch requests
+    public EmployeeResponse patchEmployee(Integer id, EmployeePatchRequestDTO employeePatchRequestDTO){
+
+        // 1. Find existing employee
+        Employee employee = employeeRepoInterface.findById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee not found with id: "+id));
+
+        // 2. Update name only if it was provided in JSON (client request)
+        if(employeePatchRequestDTO.getName()!=null){
+            employee.setName(employeePatchRequestDTO.getName());
+        }
+
+        // 3. Update salary only if it was provided
+        if(employeePatchRequestDTO.getSalary()!=null){
+            employee.setSalary(employeePatchRequestDTO.getSalary());
+        }
+
+        // 4. Update department only if was provided
+        if(employeePatchRequestDTO.getDeptId()!=null){
+
+            Department department = departmentRepository.findById(employeePatchRequestDTO.getDeptId())
+                    .orElseThrow(() -> new RuntimeException("Department not found"));
+            employee.setDept(department);
+        }
+
+        // 5. Save updated employee
+        Employee savedEmployee = employeeRepoInterface.save(employee);
+
+        return new EmployeeResponse(
+                savedEmployee.getId(),
+                savedEmployee.getName(),
+                savedEmployee.getDept().getId(),
+                savedEmployee.getSalary()
+        );
     }
 }

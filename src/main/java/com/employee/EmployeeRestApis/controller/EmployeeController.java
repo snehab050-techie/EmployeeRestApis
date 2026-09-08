@@ -1,5 +1,6 @@
 package com.employee.EmployeeRestApis.controller;
 
+import com.employee.EmployeeRestApis.dto.EmployeePatchRequestDTO;
 import com.employee.EmployeeRestApis.dto.EmployeeRequest;
 import com.employee.EmployeeRestApis.dto.EmployeeResponse;
 import com.employee.EmployeeRestApis.entity.Employee;
@@ -95,5 +96,11 @@ public class EmployeeController {
     public ResponseEntity<Void> updateEmployeeSalaryById(@PathVariable int id, @RequestBody EmployeeRequest employeeRequest){
         employeeService.updateEmployeeSalaryById(id, employeeRequest.getSalary());
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/update/{id}")
+    public ResponseEntity<EmployeeResponse> patchEmployee(@PathVariable int id, @RequestBody EmployeePatchRequestDTO employeePatchRequestDTO){
+        EmployeeResponse employeeResponse = employeeService.patchEmployee(id, employeePatchRequestDTO);
+        return ResponseEntity.ok(employeeResponse);
     }
 }
