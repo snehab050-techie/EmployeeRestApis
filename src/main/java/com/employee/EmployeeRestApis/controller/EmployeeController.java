@@ -90,4 +90,10 @@ public class EmployeeController {
                 .status(HttpStatus.NOT_FOUND)
                 .body(employeeNotFoundException.getMessage());
     }*/
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<Void> updateEmployeeSalaryById(@PathVariable int id, @RequestBody EmployeeRequest employeeRequest){
+        employeeService.updateEmployeeSalaryById(id, employeeRequest.getSalary());
+        return ResponseEntity.noContent().build();
+    }
 }

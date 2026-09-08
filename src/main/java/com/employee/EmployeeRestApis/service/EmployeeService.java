@@ -165,4 +165,13 @@ public class EmployeeService {
                 .orElseThrow(() -> new EmployeeNotFoundException("Employee not found with id: "+id));
         employeeRepoInterface.deleteById(em.getId());
     }
+
+    public void updateEmployeeSalaryById(int id, int salary){
+
+        Employee employee = employeeRepoInterface.findById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee not found with id: "+id));
+
+        employee.setSalary(salary);
+        employeeRepoInterface.save(employee);
+    }
 }
