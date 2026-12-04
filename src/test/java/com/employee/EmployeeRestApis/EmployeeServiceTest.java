@@ -1,5 +1,6 @@
 package com.employee.EmployeeRestApis;
 
+import com.employee.EmployeeRestApis.dto.EmployeeRequest;
 import com.employee.EmployeeRestApis.dto.EmployeeResponse;
 import com.employee.EmployeeRestApis.entity.Department;
 import com.employee.EmployeeRestApis.entity.Employee;
@@ -59,6 +60,11 @@ public class EmployeeServiceTest {
             Assertions.assertEquals(56000,foundEmp.getSalary());
 
             Mockito.verify(employeeRepoInterface).findById(1);
+        }
+
+        @Test
+        void shouldCreateEmployeeSuccessfully(){
+
         }
 
 }
