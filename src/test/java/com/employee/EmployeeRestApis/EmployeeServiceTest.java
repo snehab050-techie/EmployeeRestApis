@@ -1,43 +1,64 @@
 package com.employee.EmployeeRestApis;
 
+import com.employee.EmployeeRestApis.dto.EmployeeResponse;
+import com.employee.EmployeeRestApis.entity.Department;
+import com.employee.EmployeeRestApis.entity.Employee;
+import com.employee.EmployeeRestApis.repository.DepartmentRepository;
+import com.employee.EmployeeRestApis.repository.EmployeeRepoInterface;
+import com.employee.EmployeeRestApis.service.EmployeeService;
+import jakarta.inject.Inject;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.util.Assert;
+
+import java.util.Optional;
 
 
-@SpringBootTest
+//@SpringBootTest
+@ExtendWith(MockitoExtension.class)
 public class EmployeeServiceTest {
 
-    @BeforeAll
-    static void setUpAll(){
-        System.out.println("Running once before all test methods");
-    }
+        @Mock
+        private EmployeeRepoInterface employeeRepoInterface;
 
-    @AfterAll
-    static void cleanUpAll(){
-        System.out.println("Running once after all test methods");
-    }
+        @Mock
+        private DepartmentRepository departmentRepository;
 
-    @BeforeEach
-    void setUp(){
-        System.out.println("Running before each test method");
-    }
+        @InjectMocks
+        private EmployeeService employeeService;
 
-    @AfterEach
-    void cleanUp(){
-        System.out.println("Running after each test method");
-    }
-    // simple test case to check checkCalculateBonus() function
-    @Test
-    void checkCalculateBonus(){
-        System.out.println("test 1");
-        double salary = 50000;
-        double bonus = salary * 0.10;
-        Assertions.assertEquals(5000.0, bonus);
-    }
+        @Test
+        void shouldReturnEmployeeById(){
 
-    @Test
-    void checkStatus(){
-        System.out.println("test 2");
-    }
+            //Arrange: Create test Employee
+            Department department = new Department();
+            department.setId(101);
+            department.setDeptName("XY");
+
+            Employee employee = new Employee();
+            employee.setId(1);
+            employee.setName("Mark");
+            employee.setDept(department);
+            employee.setSalary(56000);
+
+            // Tell Mockito what to return
+            Mockito.when(employeeRepoInterface.findById(1))
+                    .thenReturn(Optional.of(employee));
+
+            // Act: Call actual service method
+            EmployeeResponse foundEmp = employeeService.getEmployeeById(1);
+
+            // Assert: Verify the result
+            Assertions.assertNotNull(foundEmp);
+            Assertions.assertEquals("Mark",foundEmp.getName());
+            Assertions.assertEquals(56000,foundEmp.getSalary());
+
+            Mockito.verify(employeeRepoInterface).findById(1);
+        }
 
 }
