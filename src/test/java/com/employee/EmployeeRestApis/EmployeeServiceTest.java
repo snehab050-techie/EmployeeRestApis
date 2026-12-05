@@ -65,6 +65,29 @@ public class EmployeeServiceTest {
         @Test
         void shouldCreateEmployeeSuccessfully(){
 
-        }
+            EmployeeRequest employeeRequest = new EmployeeRequest();
+            employeeRequest.setName("Mark");
+            employeeRequest.setDepartmentId(801);
+            employeeRequest.setSalary(56000);
 
+            Department department = new Department();
+            department.setId(801);
+            department.setDeptName("ste");
+
+            Employee employee= new Employee();
+            employee.setId(201);
+            employee.setName("Mark");
+            employee.setSalary(56000);
+            employee.setDept(department);
+
+            Mockito.when(employeeRepoInterface.save(employee))
+                    .thenReturn(employee);
+
+            EmployeeResponse employeeResponse = employeeService.createEmployee(employeeRequest);
+
+            Assertions.assertNotNull(employeeResponse);
+            Assertions.assertEquals("Mark",employeeResponse.getName());
+
+            Mockito.verify(employeeRepoInterface).save(employee);
+        }
 }
