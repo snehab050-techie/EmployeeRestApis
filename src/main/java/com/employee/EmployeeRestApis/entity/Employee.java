@@ -2,9 +2,15 @@ package com.employee.EmployeeRestApis.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
+import lombok.*;
 
 @Entity
 @Table(name = "employees")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+//@Data
 public class Employee {
 
     @Id
@@ -21,6 +27,8 @@ public class Employee {
 
     private int salary;
 
+    // commented below boilerplate code - used lombok annotations
+/*
     public int getId() {
         return id;
     }
@@ -61,5 +69,5 @@ public class Employee {
         this.name = name;
         this.department = dept;
         this.salary = salary;
-    }
+    }*/
 }
