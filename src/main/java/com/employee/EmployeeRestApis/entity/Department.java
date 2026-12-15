@@ -1,11 +1,19 @@
 package com.employee.EmployeeRestApis.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.List;
 
 @Entity
 @Table(name = "departments")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Department {
 
     @Id
@@ -17,8 +25,10 @@ public class Department {
     @OneToMany(mappedBy = "department")
     private List<Employee> employees;
 
-    public Department() {
-    }
+    // commenting below boilerplate code - used lombok annotations instead
+
+/*   public Department() {
+   }
 
     public Department(Integer id, String deptName, List<Employee> employees) {
         this.id = id;
@@ -48,5 +58,5 @@ public class Department {
 
     public void setEmployees(List<Employee> employees) {
         this.employees = employees;
-    }
+    }*/
 }
